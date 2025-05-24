@@ -1,0 +1,46 @@
+num_classes: 8
+epochs: 50
+log_frequency: 10
+warmup_epochs: 10
+lr: 0.001
+min_lr: 1.0e-08
+sync_bn: true
+eval_freq: 1
+pretrain_weight: experiments/cholec80_pretrain/deeplabv3_rn101_960_dae_cholec80_pretrain_mr0.4_patch64/checkpoints/model_state_dict.pt
+layer_decay: 0.75
+weight_decay: 0.1
+criterion:
+  name: CrossEntropyLoss2d
+  ignore_index: 255
+model:
+  name: DeepV3Plus
+  num_classes: $num_classes
+  trunk: resnet-101
+  imagenet_pretrained: false
+  drop_rates:
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+optimizer:
+  name: AdamW
+  lr: $lr
+  weight_decay: 0.01
+dataset:
+  name: DatasetGenerator
+  train_bs: 4
+  eval_bs: 2
+  n_workers: 4
+  train_d_type: CholecSeg8k
+  train_tf_op: CholecSeg8k448
+  val_d_type: CholecSeg8k
+  val_tf_op: CholecSeg8k448
+  test_d_type: CholecSeg8k
+  test_tf_op: CholecSeg8k448
+  train_path: ~/cholecseg8k/train
+  val_path: ~/cholecseg8k/val
+  test_path: ~/cholecseg8k/test
+  img_folder_pattern: '*/*/*endo.png'
+  mask_folder_pattern: '*/*/*endo_watershed_mask.png'
+  train_portion: 1
+  type: CholecSeg8k

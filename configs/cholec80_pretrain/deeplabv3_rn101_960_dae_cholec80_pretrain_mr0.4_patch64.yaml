@@ -1,0 +1,37 @@
+num_classes: 10
+epochs: 20
+log_frequency: 50
+warmup_epochs: 1
+lr: 1.e-3
+min_lr: 0.0
+sync_bn: True
+num_classes: 3
+weight_decay: 1.e-2
+
+criterion:
+  name: MSELoss
+  reduction: 'none'
+
+model:
+  name: DeepV3PlusDAE
+  num_classes: 3
+  trunk: 'resnet-101'
+  imagenet_pretrained: False
+  mask_ratio: 0.4
+  mask_patch_size: 64
+
+optimizer:
+  name: AdamW
+  lr: $lr
+  betas: [0.9, 0.95]
+
+dataset:
+  name: DatasetGenerator
+  train_bs: 4
+  eval_bs: 4
+  n_workers: 8
+  train_d_type: 'CHOLEC80'
+  train_tf_op: 'cholec80_pretrain'
+  train_path: '~/cholec80/videos'
+  img_folder_pattern: '*/*.png'
+  train_portion: 1.0

@@ -1,0 +1,73 @@
+trainid2name_M2CAISEG = {0: 'unknown',
+                         1: 'grasper',
+                         2: 'bipolar',
+                         3: 'hook',
+                         4: 'scissors',
+                         5: 'clipper',
+                         6: 'irrigator',
+                         7: 'specimen-bag',
+                         8: 'trocars',
+                         9: 'clip',
+                         10: 'liver',
+                         11: 'gall-bladder',
+                         12: 'fat',
+                         13: 'upperwall',
+                         14: 'artery',
+                         15: 'intestine',
+                         16: 'bile',
+                         17: 'blood',
+                         18: 'black'}
+
+trainid2name_M2CAISEGORGANS = {0: 'unknown',
+                               1: 'instruments',
+                               2: 'liver',
+                               3: 'gall-bladder',
+                               4: 'fat',
+                               5: 'upperwall',
+                               6: 'intestine',
+                               7: 'artery',
+                               8: 'black'}
+
+trainid2name_CholecSeg8k = {0: 'background',
+                            1: 'Abdominal Wall',
+                            2: 'Liver',
+                            3: 'Gastrointestinal Tract',
+                            4: 'Fat',
+                            5: 'Instruments',
+                            6: 'Gallbladder',
+                            7: 'Misc'}
+
+trainid2name_CholecSeg8k_unmerged = {0: 'background',
+                                     1: 'Abdominal Wall',
+                                     2: 'Liver',
+                                     3: 'Gastrointestinal Tract',
+                                     4: 'Fat',
+                                     5: 'Grasper',
+                                     6: 'Connective Tissue',
+                                     7: 'Blood',
+                                     8: 'Cystic Duct',
+                                     9: 'L-hook Electrocautery',
+                                     10: 'Gallbladder',
+                                     11: 'Hepatic Vein',
+                                     12: 'Liver Ligament', }
+
+EndoVis18 = {0: "background-tissue",
+               1: "instrument-shaft",
+               2: "instrument-clasper",
+               3: "instrument-wrist",
+               4: "kidney-parenchyma",
+               5: "covered-kidney",
+               6: "thread",
+               7: "clamps",
+               8: "suturing-needle",
+               9: "suction-instrument",
+               10: "intestine",
+               11: "ultrasound-probe"}
+
+id_to_cls_name = {
+    'EndoVis18': EndoVis18,
+    'M2CAISEG': trainid2name_M2CAISEG,
+    'M2CAISEGORGANS': trainid2name_M2CAISEGORGANS,
+    'CholecSeg8k': trainid2name_CholecSeg8k,
+    'CholecSeg8k_unmerged': trainid2name_CholecSeg8k_unmerged
+}
